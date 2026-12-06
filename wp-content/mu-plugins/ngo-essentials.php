@@ -241,6 +241,49 @@ add_shortcode(
 );
 
 /**
+ * 5b. Accessible [ngo_activities] Shortcode for Homepage & Activities Grid (guaranteed 16:9 photos).
+ */
+add_shortcode(
+	'ngo_activities',
+	function ( $atts ) {
+		$atts = shortcode_atts( array( 'count' => 4 ), $atts );
+		$q    = new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => absint( $atts['count'] ),
+				'ignore_sticky_posts' => true,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+			)
+		);
+		if ( ! $q->have_posts() ) {
+			return '<p>' . esc_html__( 'No activities published yet.', 'rasuwa-ngo' ) . '</p>';
+		}
+		ob_start();
+		echo '<div class="ngo-activities-grid">';
+		while ( $q->have_posts() ) {
+			$q->the_post();
+			$thumb = get_the_post_thumbnail( get_the_ID(), 'medium_large', array( 'class' => 'ngo-activity-img', 'loading' => 'lazy' ) );
+			echo '<article class="ngo-activity-card">';
+			if ( $thumb ) {
+				echo '<a class="ngo-activity-thumb" href="' . esc_url( get_permalink() ) . '" tabindex="-1" aria-hidden="true">' . $thumb . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			echo '<div class="ngo-activity-body">';
+			echo '<span class="ngo-activity-date"><time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date() ) . '</time></span>';
+			echo '<h3 class="ngo-activity-title"><a href="' . esc_url( get_permalink() ) . '">' . esc_html( get_the_title() ) . '</a></h3>';
+			if ( has_excerpt() ) {
+				echo '<p class="ngo-activity-excerpt">' . esc_html( get_the_excerpt() ) . '</p>';
+			}
+			echo '</div></article>';
+		}
+		echo '</div>';
+		wp_reset_postdata();
+		return ob_get_clean();
+	}
+);
+
+/**
  * 6. Normalize messy/empty paragraphs for consistent article/page spacing.
  */
 add_filter(
