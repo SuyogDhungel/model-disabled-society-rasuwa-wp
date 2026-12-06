@@ -241,6 +241,41 @@ add_shortcode(
 );
 
 /**
+ * 5c. Accessible [ngo_notices] Shortcode for Homepage & Notices page.
+ */
+add_shortcode(
+	'ngo_notices',
+	function ( $atts ) {
+		$atts = shortcode_atts( array( 'count' => 4 ), $atts );
+		$cat  = get_category_by_slug( 'notices' );
+		if ( ! $cat ) {
+			return '<p>' . esc_html__( 'No notices published yet.', 'rasuwa-ngo' ) . '</p>';
+		}
+		$q = new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'cat'                 => $cat->term_id,
+				'posts_per_page'      => absint( $atts['count'] ),
+				'ignore_sticky_posts' => true,
+			)
+		);
+		if ( ! $q->have_posts() ) {
+			return '<p>' . esc_html__( 'No current notices or calls at this time.', 'rasuwa-ngo' ) . '</p>';
+		}
+		ob_start();
+		echo '<ul class="ngo-notice-list">';
+		while ( $q->have_posts() ) {
+			$q->the_post();
+			echo '<li><a href="' . esc_url( get_permalink() ) . '">' . esc_html( get_the_title() ) . '</a> <span class="ngo-notice-date">(' . esc_html( get_the_date() ) . ')</span></li>';
+		}
+		echo '</ul>';
+		wp_reset_postdata();
+		return ob_get_clean();
+	}
+);
+
+/**
  * 5b. Accessible [ngo_activities] Shortcode for Homepage & Activities Grid (guaranteed 16:9 photos).
  */
 add_shortcode(
@@ -278,6 +313,41 @@ add_shortcode(
 			echo '</div></article>';
 		}
 		echo '</div>';
+		wp_reset_postdata();
+		return ob_get_clean();
+	}
+);
+
+/**
+ * 5c. Accessible [ngo_notices] Shortcode for Homepage & Notices page.
+ */
+add_shortcode(
+	'ngo_notices',
+	function ( $atts ) {
+		$atts = shortcode_atts( array( 'count' => 4 ), $atts );
+		$cat  = get_category_by_slug( 'notices' );
+		if ( ! $cat ) {
+			return '<p>' . esc_html__( 'No notices published yet.', 'rasuwa-ngo' ) . '</p>';
+		}
+		$q = new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'cat'                 => $cat->term_id,
+				'posts_per_page'      => absint( $atts['count'] ),
+				'ignore_sticky_posts' => true,
+			)
+		);
+		if ( ! $q->have_posts() ) {
+			return '<p>' . esc_html__( 'No current notices or calls at this time.', 'rasuwa-ngo' ) . '</p>';
+		}
+		ob_start();
+		echo '<ul class="ngo-notice-list">';
+		while ( $q->have_posts() ) {
+			$q->the_post();
+			echo '<li><a href="' . esc_url( get_permalink() ) . '">' . esc_html( get_the_title() ) . '</a> <span class="ngo-notice-date">(' . esc_html( get_the_date() ) . ')</span></li>';
+		}
+		echo '</ul>';
 		wp_reset_postdata();
 		return ob_get_clean();
 	}
