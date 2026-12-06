@@ -198,7 +198,7 @@ add_shortcode(
 			)
 		);
 		if ( ! $q->have_posts() ) {
-			return '<p>' . esc_html__( 'No public documents have been uploaded yet. Staff can upload PDF and Word (.docx) publications under Documents & Publications in the admin panel.', 'rasuwa-ngo' ) . '</p>';
+			return '<p>' . esc_html__( 'Public reports, policies, and downloadable forms will be listed here.', 'rasuwa-ngo' ) . '</p>';
 		}
 		ob_start();
 		echo '<div class="ngo-doc-list" role="region" aria-label="' . esc_attr__( 'Downloadable documents', 'rasuwa-ngo' ) . '">';
