@@ -1,0 +1,11 @@
+/wp-admin/
+/wp-includes/
+/*.php
+!/wp-content/
+/wp-cli.phar
+/wp-content/db.php
+/wp-content/database/
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/plugins/sqlite-database-integration/
+_setup_tmp/
